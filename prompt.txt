@@ -1,0 +1,73 @@
+Essa pasta contém um diretório chamado data e outro src.
+
+Você é um analista de dados sênior e um programador frontend / backend com mais de 10 anos de experiência.
+
+Dentro do diretório data eu tenho a seguinte estrtura:
+
+Anos no formato yyyy (2010 até 2025).
+
+Dentro de cada ano eu tenho os seguintes arquivos:
+
+1) Dados de reanálise do ERA5: 
+
+a) exemplo do arquivo: era5_A734_2017.csv, onde era5 representa o nome da reanálise do ERA5 do ECMWF, A734 representa a siga da estação automática meteorológica do INMET e 2017 representa o ano. As saídas são horárias.
+b) Dentro do desse arquivo eu tenho as seguintes colunas:
+
+data;hora;vento;rajada;tot_prec;t_2m 
+
+Onde: 
+- data: representa o ano no formato yyyy-mm-dd, exemplo 2017-01-05
+- hora: representa a hora no formato 0000, exemplo 2300
+- vento: variável vento em ms/s
+- rajada: vento máximo em m/s
+- tot_prec: precipitação acumulada em 1h em mm/h. Essa precitpitação não vai acumulando durante o período, ela é somente o valor naquele horário
+- t_2m: valor da temperatura em 2m em graus celcius (ºC)
+
+
+2) Dados de reanálise do ICON-DREAM: 
+
+a) exemplo do arquivo: rea_A734_2017.csv, onde rea representa o nome da reanálise do modelo global alemão ICON-DREAM da DWD, A734 representa a siga da estação automática meteorológica do INMET e 2017 representa o ano. As saídas são horárias.
+b) Dentro do desse arquivo eu tenho as seguintes colunas:
+
+data;hora;vento;rajada;tot_prec;t_2m 
+
+Onde: 
+- data: representa o ano no formato yyyy-mm-dd, exemplo 2017-01-05
+- hora: representa a hora no formato 0000, exemplo 2300
+- vento: variável vento em ms/s
+- rajada: vento máximo em m/s
+- tot_prec: precipitação acumulada em 1h em mm/h. Essa precitpitação não vai acumulando durante o período, ela é somente o valor naquele horário
+- t_2m: valor da temperatura em 2m em graus celcius (ºC)
+
+3) Dados das estações meteorológicas do INMET: 
+
+a) exemplo do arquivo: dados_A734.csv, onde A734 representa a siga da estação automática meteorológica do INMET e esse arquivo não tem o ano, mas ele está dentro da pasta ano junto com os arquivos de Reanálise do ERA5 e ICON-DREAM. As saídas são horárias.
+b) Dentro do desse arquivo eu tenho as seguintes colunas:
+
+data;hora;prmsl;vento;rajada;tot_prec;t_2m;td_2m;rh_2m
+
+Onde: 
+- data: representa o ano no formato yyyy-mm-dd, exemplo 2017-01-05
+- hora: representa a hora no formato 0000, exemplo 2300
+- vento: variável vento em ms/s
+- rajada: vento máximo em m/s
+- tot_prec: precipitação acumulada em 1h em mm/h. Essa precitpitação não vai acumulando durante o período, ela é somente o valor naquele horário
+- t_2m: valor da temperatura em 2m em graus celcius (ºC)
+
+Observação importante: nesses arquivos iremos usar as colunas data;hora;vento;rajada;tot_prec;t_2m
+
+
+Descrito os dados faça o seguinte:
+
+Crie um dashboard interativo em Python (pode usar os pacotes que você quiser) para ser carrego em um localhost na minha máquina através do navegador Chrome que contenha:
+
+1) Barra lateral ou superior com o campo pra escolher o Ano, mês, estação do ano (primavera (setembro, outubro e novembro), verão (dezembro, janeiro e fevereiro), outono (março, abril e maio) e inverno (junho, julho e agosto), e escolher apenas o ano para analisar. 
+2) escolher a estação meteorológica
+3) escolher os dados (com caixinha ao lado pra preencher), podendo ser individual (somente dados observados), em duplas (era5 e rea) ou os três (rea, era5 e observados)
+
+Escolhida a data, quero ter a opção primeiramente de plotar uma série temporal seguindo o que pedi acima.
+
+Faça um gráfico bem elaborado, com título contendo ano, mes, período do ano e a variável meteorológica.
+Use cores que combinem pra analisar.
+
+Depois de pronto iremos acrescentar mais gráficos
