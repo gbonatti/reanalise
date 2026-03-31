@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .qwen/
 prompt.txt
+test_precip.py
