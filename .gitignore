@@ -3,3 +3,4 @@ graficos/
 __pycache__/
 *.pyc
 .qwen/
+prompt.txt
